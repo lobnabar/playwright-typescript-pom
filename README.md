@@ -51,10 +51,6 @@ npx playwright test
 
 Run a specific test file. For example:
 
-```bash
-npx playwright test test_1.spec.ts
-```
-
 In this repository, the test file is named `tests/test-1.spec.ts`, so run it with:
 
 ```bash
