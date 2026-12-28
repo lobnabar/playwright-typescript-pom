@@ -12,13 +12,12 @@ This project automates end-to-end UI test cases for the Parabank demo applicatio
 
 ```text
 .
-├── pages/                    Page objects and UI actions
-├── tests/                    End-to-end test specifications
-│   └── test-1.spec.ts        Parabank registration, account, and transfer flow
-├── playwright.config.ts      Playwright test configuration
-├── package.json              Dependencies and npm scripts
-└── package-lock.json         Locked dependency versions
-```
+├── pages/                         Page objects and UI actions
+├── tests/                         End-to-end test specifications
+│   └── endToEndTesting.spec.ts    Parabank registration, account, and transfer flow
+├── playwright.config.ts           Playwright test configuration
+├── package.json                   Dependencies and npm scripts
+└── package-lock.json              Locked dependency versions
 
 ## Prerequisites
 
@@ -51,10 +50,10 @@ npx playwright test
 
 Run a specific test file. For example:
 
-In this repository, the test file is named `tests/test-1.spec.ts`, so run it with:
+In this repository, the test file is named `tests/endToEndTesting.spec.ts`, so run it with:
 
 ```bash
-npx playwright test tests/test-1.spec.ts
+npx playwright test tests/endToEndTesting.spec.ts
 ```
 
 Run tests with a visible browser window or open Playwright UI mode:

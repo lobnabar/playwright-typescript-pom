@@ -4,7 +4,7 @@ import { HomePage } from '../pages/homePage';
 import { OpenNewAccountPage } from '../pages/openNewAccountPage';
 import { TransferFundsPage } from '../pages/transferFundsPage';
 
-test('register new user in parabank', async ({ page }) => {
+test('end to end test in parabank', async ({ page }) => {
   const homePage = new HomePage(page);
   await homePage.goto();
   await homePage.openRegistrationPage();
