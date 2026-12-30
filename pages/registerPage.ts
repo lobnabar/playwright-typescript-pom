@@ -1,6 +1,6 @@
 import{ Locator, Page } from '@playwright/test';
 import { faker } from '@faker-js/faker';
-export class RegisterPagePage {
+export class RegisterPage {
   readonly page: Page;
   readonly firstNameInput: Locator;
   readonly lastNameInput: Locator;
@@ -13,7 +13,6 @@ export class RegisterPagePage {
   readonly usernameInput: Locator;
   readonly passwordInput: Locator;
   readonly repeatedPasswordInput: Locator
-  readonly registrationSuccessMessage: Locator;
   constructor(page: Page) {
     this.page = page;
     this.firstNameInput = page.locator('#customer\\.firstName');
@@ -27,14 +26,20 @@ export class RegisterPagePage {
     this.usernameInput = page.locator('#customer\\.username');
     this.passwordInput = page.locator('#customer\\.password');
     this.repeatedPasswordInput = page.locator('#repeatedPassword');
-    this.registrationSuccessMessage = page.locator('#rightPanel');
     }
-    async fillRegistrationForm(): Promise<{ username: string; password: string }> {
+    async fillRegistrationForm(): Promise<{
+      username: string;
+      password: string;
+      firstName: string;
+      lastName: string;
+    }> {
       const username = `test${Date.now()}`;
       const password = 'Test1234!';
+      const firstName = faker.person.firstName();
+      const lastName = faker.person.lastName();
 
-      await this.firstNameInput.fill(faker.person.firstName());
-      await this.lastNameInput.fill(faker.person.lastName());
+      await this.firstNameInput.fill(firstName);
+      await this.lastNameInput.fill(lastName);
       await this.addressInput.fill(faker.location.streetAddress());
       await this.cityInput.fill(faker.location.city());
       await this.stateInput.fill(faker.location.state());
@@ -45,13 +50,10 @@ export class RegisterPagePage {
       await this.passwordInput.fill(password);
       await this.repeatedPasswordInput.fill(password);
 
-      return { username, password };
+      return { username, password, firstName, lastName };
     }
     async submitRegistrationForm() {
       await this.page.getByRole('button', { name: 'Register' }).click();
     }
 
-    welcomeMessage(username: string): Locator {
-      return this.page.getByText(`Welcome ${username}`, { exact: true });
-    }
 }

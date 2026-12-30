@@ -1,14 +1,12 @@
   import { Locator, Page } from '@playwright/test';
 
 export class TransferFundsPage {
-    readonly transferFundsLink: Locator;
     readonly amountInput: Locator;
     readonly destinationAccountSelect: Locator;
     readonly transferButton: Locator;
     readonly result: Locator;
 
     constructor(private page: Page) {
-      this.transferFundsLink = page.getByRole('link', { name: 'Transfer Funds' });
       this.amountInput = page.locator('#amount');
       this.destinationAccountSelect = page.locator('#toAccountId');
       this.transferButton = page.getByRole('button', { name: 'Transfer' });
@@ -16,7 +14,6 @@ export class TransferFundsPage {
     }
 
     async transferFunds(amount: string): Promise<void> {
-      await this.transferFundsLink.click();
       await this.amountInput.fill(amount);
 
       const availableAccounts = await this.destinationAccountSelect.locator('option').evaluateAll(

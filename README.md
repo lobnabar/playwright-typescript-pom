@@ -1,69 +1,87 @@
 # Playwright TypeScript POM
 
-This project automates end-to-end UI test cases for the Parabank demo application using Playwright and TypeScript. Page objects keep page-specific locators and actions organized separately from test specifications.
+This project contains Playwright end-to-end UI tests for the public ParaBank demo application. The tests use the Page Object Model pattern to keep locators and page actions separate from test scenarios.
 
 ## Tech Stack
 
 - [Playwright Test](https://playwright.dev/)
 - TypeScript
 - Node.js and npm
+- Faker for generating unique registration data
 
 ## Project Structure
 
 ```text
 .
-├── pages/                         Page objects and UI actions
-├── tests/                         End-to-end test specifications
-│   └── endToEndTesting.spec.ts    Parabank registration, account, and transfer flow
-├── playwright.config.ts           Playwright test configuration
-├── package.json                   Dependencies and npm scripts
-└── package-lock.json              Locked dependency versions
+├── pages/
+│   ├── homePage.ts
+│   ├── loginPage.ts
+│   ├── openNewAccountPage.ts
+│   ├── registerPage.ts
+│   ├── transferFundsPage.ts
+│   └── welcomePage.ts
+├── tests/
+│   └── endToEndTesting.spec.ts
+├── playwright.config.ts
+├── package.json
+└── package-lock.json
+```
 
 ## Prerequisites
 
 - Node.js installed
-- npm installed (included with Node.js)
+- npm installed with Node.js
 
-## Setup & Installation
+## Setup and Installation
 
-Clone the repository and enter its directory:
+Clone the repository and enter it:
 
 ```bash
 git clone <repository-url>
-cd <repository-directory>
-```
-
-Install dependencies and Playwright browsers:
-
-```bash
+cd playwright-typescript-pom
 npm install
 npx playwright install
 ```
 
 ## How to Run Tests
 
-Run all tests:
+Run all configured tests:
 
 ```bash
-npx playwright test
+npm test
 ```
 
-Run a specific test file. For example:
-
-In this repository, the test file is named `tests/endToEndTesting.spec.ts`, so run it with:
+Run only the end-to-end test file in Chromium:
 
 ```bash
-npx playwright test tests/endToEndTesting.spec.ts
+npx playwright test tests/endToEndTesting.spec.ts --project=chromium
 ```
 
-Run tests with a visible browser window or open Playwright UI mode:
+Run tests with a visible browser:
 
 ```bash
-npx playwright test --headed
+npm run test:headed
+```
+
+Open Playwright UI mode:
+
+```bash
 npx playwright test --ui
 ```
 
-Tests are configured to run in Chromium. The current end-to-end scenario registers a user, opens an account, transfers funds, and logs out on the public Parabank demo site.
+Chromium is the configured browser project. The browser is launched in headed mode by the current configuration.
+
+## End-to-End Scenarios
+
+The tests in `test.describe.serial` run in order because the later scenarios reuse the credentials and customer name created during registration:
+
+1. **E2E-01:** Register a new user with a unique username, Faker-generated personal data, and a fixed test password.
+2. **E2E-02:** Log in with the generated credentials and verify the welcome message using the registered first and last name.
+3. **E2E-03:** Open a new account and verify the account-opened result.
+4. **E2E-04:** Transfer $1000.00 to an available account and verify the transfer result.
+5. **E2E-05:** Log in, log out, and verify that the public header is visible.
+
+The suite uses a shared ParaBank test account lifecycle: credentials are created once by the registration test and reused by the remaining serial tests.
 
 ## HTML Report
 
