@@ -25,7 +25,11 @@ export default defineConfig({
   reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
-    headless: false,
+    headless: process.env.CI ? true : false,
+
+    launchOptions: {
+      slowMo: process.env.CI ? 0 : 500, // يبطئ التست على جهازك فقط، ويجري بسرعة على السيرفر
+    },
    
     /* Base URL to use in actions like `await page.goto('')`. */
     // baseURL: 'http://localhost:3000',
